@@ -1773,6 +1773,23 @@ launch()
   sdk.ready().then(function(){window.__discordReady=true;}).catch(function(e){console.warn('DiscordSDK ready failed',e);});
 })();
 </script>
+
+<script>
+(function(){
+  var levelsN=[0,.5,1,2,4], levelsK=[0,.5,1,2];
+  var q=new URLSearchParams(location.search);
+  var n=q.get('n')===null?1:parseFloat(q.get('n'));
+  var k=q.get('k')===null?1:parseFloat(q.get('k'));
+  function cycle(levels,cur){for(var i=0;i<levels.length;i++){if(levels[i]>cur)return levels[i]}return 0}
+  function go(key,val){var u=new URL(location.href);u.searchParams.set(key,val);location.href=u.href}
+  var box=document.createElement('div');
+  box.style.cssText='position:fixed;right:3%;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);display:flex;flex-direction:column;gap:6px;z-index:5';
+  function btn(label,fn){var b=document.createElement('button');b.textContent=label;b.style.cssText='border:none;font:13px system-ui;cursor:pointer;background:#101010;color:#e3fa00;border-radius:28px;padding:10px 16px;touch-action:manipulation';b.onclick=fn;box.appendChild(b)}
+  btn('人形の数 ×'+n+' →',function(){go('n',cycle(levelsN,n))});
+  btn('怪奇度 ×'+k+' →',function(){go('k',cycle(levelsK,k))});
+  document.body.appendChild(box);
+})();
+</script>
 </html>
 <!--The MIT License
 
